@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sylveon Chat</title>
+
+<style>
+body{
+background: linear-gradient(135deg,#ffd6e7,#cfefff);
+font-family: Arial;
+text-align:center;
+}
+
+h1{
+color:#ff6fb5;
+}
+
+#chat{
+list-style:none;
+padding:0;
+}
+
+li{
+background:white;
+margin:5px;
+padding:8px;
+border-radius:10px;
+max-width:250px;
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Sylveon Chat 💖</h1>
+
+<input id="msg" placeholder="Digite a mensagem">
+<button onclick="enviar()">Enviar</button>
+
+<ul id="chat"></ul>
+
+<script>
+const socket = new WebSocket("wss://echo.websocket.events");
+
+socket.onmessage = function(event){
+let li = document.createElement("li")
+li.textContent = event.data
+document.getElementById("chat").appendChild(li)
+}
+
+function enviar(){
+let msg = document.getElementById("msg").value
+socket.send(msg)
+}
+</script>
+
+</body>
+</html>
